@@ -1,0 +1,68 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=block" rel="stylesheet">
+<style>
+  /* The README hero. Pictures sit beside this file: full-size captures of the demo build, made-up data. */
+  /* The landing page's tokens (docs/index.html), and the docs' light theme for GitHub's light mode. */
+  :root { --bg: #08090a; --text: #f7f8f8; --muted: #8a8f98; --dim: #7c818a;
+          --line: rgba(255,255,255,0.08); --line-strong: rgba(255,255,255,0.14); --chip: rgba(255,255,255,0.08); --wash: rgba(255,255,255,0.02); }
+  :root.light { --bg: #ffffff; --text: #0e1014; --muted: #555b66; --dim: #8a909a;
+          --line: rgb(14 16 20 / .11); --line-strong: rgb(14 16 20 / .2); --chip: rgb(14 16 20 / .06); --wash: rgb(14 16 20 / .02); }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1280px; height: 700px; background: var(--bg); overflow: hidden; }
+  body { font-family: "Instrument Sans", sans-serif; color: var(--text); position: relative; letter-spacing: -0.011em;
+         -webkit-font-smoothing: antialiased; }
+
+
+
+  /* The main window, whole and flat: the event list, with the HUD and a question above it. Dark in both themes.
+     A soft AI-coloured glow behind it, as on the website. */
+  .glow { position: absolute; left: 600px; top: 110px; width: 640px; height: 480px; border-radius: 50%;
+          background: radial-gradient(closest-side, rgb(158 107 255 / .24), rgb(114 224 255 / .07) 62%, transparent); filter: blur(28px); }
+  :root.light .glow { background: radial-gradient(closest-side, rgb(122 79 224 / .14), rgb(10 156 196 / .05) 62%, transparent); }
+  .win { position: absolute; display: block; border-radius: 12px;
+         box-shadow: 0 0 0 1px rgb(255 255 255 / .12), 0 28px 70px rgb(0 0 0 / .6); }
+  :root.light .win { box-shadow: 0 0 0 1px rgb(14 16 20 / .14), 0 24px 60px rgb(14 16 20 / .22); }
+  .main { left: 560px; top: 150px; width: 640px; }
+  /* On top, as on a desktop: the HUD over the window's top right, the question over its bottom left. */
+  .hud { left: 1052px; top: 64px; width: 196px; border-radius: 16px; }
+  .decision { left: 530px; top: 396px; width: 376px; }
+  .copy { position: absolute; left: 64px; top: 56px; width: 480px; }
+  .brand { display: flex; align-items: center; gap: 14px; font-weight: 600; font-size: 28px; letter-spacing: -0.03em; }
+  .brand .soft { color: var(--muted); }
+  .icon { width: 64px; height: 64px; margin: -6px -2px -6px -6px; }
+
+  /* The landing page's pill: a hairline frame, 10 px corners, a small chip first. */
+  .pill { margin-top: 64px; display: inline-flex; align-items: center; gap: 12px; height: 36px; padding: 0 14px 0 6px;
+          border-radius: 10px; border: 1px solid var(--line-strong); background: var(--wash); font-size: 16px; color: var(--muted); }
+  .pill b { font-weight: 500; background: var(--chip); padding: 3px 10px; border-radius: 6px; font-size: 15px; }
+  .ai { white-space: nowrap; background: linear-gradient(95deg, #c9b0ff, #8fb2ff 55%, #72e0ff);
+        -webkit-background-clip: text; color: transparent; filter: drop-shadow(0 0 8px rgb(150 120 255 / 0.4)); }
+  :root.light .ai { background: linear-gradient(95deg, #7a4fe0, #3d6fe0 55%, #0a9cc4); -webkit-background-clip: text; filter: none; }
+  .ai svg { width: .85em; height: .85em; margin-right: .28em; vertical-align: -0.06em; fill: #b9a6ff; }
+  :root.light .ai svg { fill: #7a4fe0; }
+
+  /* Monochrome, the second half dimmed, as on the landing page. */
+  h1 { margin-top: 30px; font-weight: 500; font-size: 52px; line-height: 1.02; letter-spacing: -0.035em; }
+  h1 .quiet { color: var(--dim); word-spacing: 0.05em; }
+  .sub { margin-top: 22px; font-size: 20px; line-height: 1.5; color: var(--muted); letter-spacing: -0.015em; }
+  .sub em { font-style: normal; color: var(--text); }
+
+  .meta { position: absolute; left: 64px; bottom: 56px; display: flex; align-items: center; gap: 14px;
+          font-size: 17px; font-weight: 400; letter-spacing: -0.01em; color: var(--muted); }
+  .meta i { width: 4px; height: 4px; border-radius: 50%; background: var(--dim); opacity: .7; }
+</style></head>
+<body>
+  <div class="glow"></div>
+  <img class="win main" src="main.png" alt="">
+  <img class="win hud" src="hud.png" alt="">
+  <img class="win decision" src="decision.png" alt="">
+  <div class="copy">
+    <div class="brand"><img class="icon" src="icon.png" alt=""><span>Host<span class="soft">watch</span></span></div>
+    <div class="pill"><b><span class="ai"><svg viewBox="0 0 16 16"><path d="M8 0.8 9.7 6.3 15.2 8 9.7 9.7 8 15.2 6.3 9.7 0.8 8 6.3 6.3z"/></svg>AI&#8209;native</span></b>Free at home and at work</div>
+    <h1>Intrusion detection<br>that understands<br><span class="quiet">your Mac</span></h1>
+    <p class="sub">Learns what's normal, flags what isn't,<br><em>tells you the story</em> and <em>asks you about the rest.</em></p>
+  </div>
+  <div class="meta"><span>Endpoint Security</span><i></i><span>Packet filter firewall</span><i></i><span>On-device AI</span><i></i><span>macOS 26+</span></div>
+  <script>if (location.hash === "#light") document.documentElement.classList.add("light")</script>
+</body></html>

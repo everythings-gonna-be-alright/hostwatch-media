@@ -8,13 +8,15 @@ The website serves only small copies, in `docs/images` of the Hostwatch reposito
 | `films/` | The square demo films (40 s, 60 s, alternative cut), made by `hostwatch-tools/demo-video` |
 | `screenshots/blog/<post>/` | Full-size window captures for a blog post, and its 1200 × 630 link preview |
 | `screenshots/site-unused/` | Website images no page uses any more |
+| `readme/` | The Hostwatch README's hero, dark and light: `hero.html` and its pictures, drawn by `render.sh` |
 | `tools/screenshots/` | `shoot.sh` and its helpers, for the website's screenshots |
 
 ## A new picture for the site
 
 1. Shoot it from the demo build (made-up data only): `DEMO=1 ./scripts/build-app.sh` in the Hostwatch checkout.
 2. Keep the full-size `.png` here.
-3. Put the served copy in `docs/images`: `sips -m "/System/Library/ColorSync/Profiles/sRGB Profile.icc" -Z 1800`
+3. Trim the window shadow (`tools/screenshots/trim.swift`): on the dark site it reads as an empty gap under the shot.
+4. Put the served copy in `docs/images`: `sips -m "/System/Library/ColorSync/Profiles/sRGB Profile.icc" -Z 1800`
    (`--resampleWidth 1240` for a small window shown narrow), then `cwebp -near_lossless 60 -z 9`.
    Lossy WebP, even at quality 100, bands the dark glass gradients into blocks and tints them green.
 
